@@ -135,21 +135,21 @@ Also, if you'll be going ahead to build a real world app to see OOHTML in action
 That said, here are the performance-specific notes for this polyfill:
 
 + By default, the Contract Functions compiler (43.15KB min+gzipped | 157KB min) is excluded from the polyfill build and fetched separately on demand - on the first encounter with a Contract Script. This is loaded into a [Web Worker](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers) and all compilations are able to happen off the main thread! This ensures near-zero cost to your application loading and runtime performance!
-    &ensp;
+
     Note that this lazy-loading approach means that all Contract Scripts will behave "async" just like module scripts; i.e. scripts are defered until the compiler has been loaded. In other words, the following two scripts will have the same timing semantics:
-    &ensp;
+
     ```html
     <script contract></script>
     <script type="module" contract></script>
     ```
-    &ensp;
+
     This is generally good unless there is a requirment to have classic scripts follow their [native synchronous timing](https://html.spec.whatwg.org/multipage/parsing.html#scripts-that-modify-the-page-as-it-is-being-parsed), in which case the subscript compiler will need to be explicitly and synchronously loaded ahead of any encounter with classic Contract Scripts:
-    &ensp;
+
     ```html
     <head>
       <script src="https://unpkg.com/@webqit/subscript@next/dist/compiler.js"></script> <!-- Must come before the polyfil -->
       <script src="https://unpkg.com/@webqit/oohtml/dist/main.js"></script>
     </head>
     ```
-    &ensp;
+
 + Whether loaded lazily or eaderly, the compiler also factors in additional optimizations. For example, identical scripts are handled only first time, and only ever have once Contract Function instance!
