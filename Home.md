@@ -4,4 +4,6 @@ Object-Oriented HTML (OOHTML) is a set of language features for authoring modula
 
 OOHTML is an upcoming proposal!
 
-** [Project](https://github.com/webqit/oohtml) · [Motivation](https://github.com/webqit/oohtml#motivation) · [Overview](https://github.com/webqit/oohtml#an-overview) · [Polyfill](https://github.com/webqit/oohtml#the-polyfill) · [Discusions](https://github.com/webqit/oohtml/discussions) · [Issues](https://github.com/webqit/oohtml/issues)
+<center>
+**[Project](https://github.com/webqit/oohtml) · [Motivation](https://github.com/webqit/oohtml#motivation) · [Overview](https://github.com/webqit/oohtml#an-overview) · [Polyfill](https://github.com/webqit/oohtml#the-polyfill) · [Discusions](https://github.com/webqit/oohtml/discussions) · [Issues](https://github.com/webqit/oohtml/issues)**
+</center>
