@@ -86,6 +86,20 @@ The polyfill can be loaded from the `unpkg.com` CDN, and should be placed early 
 
 > 22.75KB min+gzipped | 76.53KB min
 
+If you must load the script "async", one little trade-off has to be made for `<script scoped>` and `<script contract>` elements to have them ignored by the browser until the polyfill comes picking them up: *employing a custom MIME type in place of the standard `text/javascript` and `module` types*, in which case, a `<meta name="scoped-js">` element is used to configure the polyfill to honor the custom MIME type:
+
+```html
+<head>
+  <meta name="scoped-js" content="script.mimeType=some-mime">
+  <script async src="https://unpkg.com/@webqit/oohtml/dist/main.js"></script>
+</head>
+<body>
+  <script type="some-mime" scoped>
+    console.log(this); // body
+  </script>
+</body>
+```
+
 If you'll be going ahead to build a real world app to see OOHTML in action:
 
 + You may want to consider also using the [`@webqit/oohtml-cli`](https://github.com/webqit/oohtml-ssr) package for operating a file-based templating system, and the [`@webqit/oohtml-ssr`](https://github.com/webqit/oohtml-ssr) package for Server-Side Rendering.
@@ -99,3 +113,5 @@ The web has generally outgrown HTML's idea of a monolith architecture which hold
 As a consequence, much of this oldish monolith-oriented language by design don't come any useful beyond the global scope in the modern application architecture; **scripts, style sheets and standard identifiers just don't participate in UI modular architectures**! But they're also not harmless! In fact, **it is the sheer global forces that these things constitute that makes it extremely difficult to write even basic modular, reusable markup**! Until we move away from the global scope, **the amount of precision and coordination that must happen at the global level in the typical web page is just too unrealistic without tooling**! UI development may forever invite undue tooling!
 
 We need a new standards work that will coexist with seemingly related efforts like Web Components to address the language-level problems that cause all the community-based wizardry around *naming things*, *containing styles*, *containing scripts*, and *reusing things* to proliferate! HTML's vocabulary will need to be extended, and much of its "per document" constraints will need to be relaxed! New APIs that provide an upgrade path from markup to JavaScript will need to be factored in!
+
+└ [See more in the introductory blog post](https://dev.to/oxharris/the-web-native-equations-1m1p-temp-slug-6661657?preview=ba70ad2c17f05b5761bc74516dbde8c9eff8b581a0420d87334fd9ef6bab9d6e6d3ab6aaf3fe02542bb9e7250d0a88a6df91dae40919aabcc9a07320)
