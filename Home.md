@@ -86,6 +86,12 @@ The polyfill can be loaded from the `unpkg.com` CDN, and should be placed early 
 
 > 22.75KB min+gzipped | 76.53KB min
 
+If you'll be going ahead to build a real world app to see OOHTML in action:
+
++ You may want to consider also using the [`@webqit/oohtml-cli`](https://github.com/webqit/oohtml-ssr) package for operating a file-based templating system, and the [`@webqit/oohtml-ssr`](https://github.com/webqit/oohtml-ssr) package for Server-Side Rendering.
+
++ You could take the OOHTML advantage further with a modest, OOHTML-based framework like [Webflo](https://github.com/webqit/webflo) where much of your application development process is greatly streamlined!
+
 ## Motivation
 
 The web has generally outgrown HTML's idea of a monolith architecture which holds to the document as the unit of abstraction for scripts, style sheets, and element identifiers - which exist in the `id` attribute, and in some scenarios, the `name` attribute. You realize that while you're trying to *model things* in markup and are thinking in objects, components, logical building blocks, reusable units of abstraction - as we have in [Vue's SFC](https://vuejs.org/api/sfc-spec.html), [Svelte component format](https://svelte.dev/docs#component-format-script), [11ty's WebC](https://www.11ty.dev/docs/languages/webc/#css-and-js-(bundler-mode)), the language itself is posing the "per document" constraint!
