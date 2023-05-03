@@ -100,11 +100,49 @@ If you must load the script "async", one little trade-off has to be made for `<s
 </body>
 ```
 
-If you'll be going ahead to build a real world app to see OOHTML in action:
+To use the polyfill on server-side DOM instances as made possible by libraries like [jsdom](https://github.com/jsdom/jsdom), simply install and initialize the library `@webqit/oohtml` with the DOM instance:
 
-+ You may want to consider also using the [`@webqit/oohtml-cli`](https://github.com/webqit/oohtml-ssr) package for operating a file-based templating system, and the [`@webqit/oohtml-ssr`](https://github.com/webqit/oohtml-ssr) package for Server-Side Rendering.
+```bash
+npm i @webqit/oohtml
+```
 
-+ You could take the OOHTML advantage further with a modest, OOHTML-based framework like [Webflo](https://github.com/webqit/webflo) where much of your application development process is greatly streamlined!
+```js
+// Import
+import init from '@webqit/oohtml';
+
+// Initialize the lib
+init.call( window[, options = {} ]);
+```
+
+But all things "SSR" for OOHTML is best left to the [`@webqit/oohtml-ssr`](https://github.com/webqit/oohtml-ssr) package!
+
+Also, if you'll be going ahead to build a real world app to see OOHTML in action, you may want to consider also using:
+
++ the [`@webqit/oohtml-cli`](https://github.com/webqit/oohtml-cli) package for operating a file-based templating system.
+
++ the modest, OOHTML-based [Webflo](https://github.com/webqit/webflo) framework to greatly streamline your application development process!
+
+That said, here are the performance-specific notes for this polyfill:
+
++ By default, the Contract Functions compiler (43.15KB min+gzipped | 157KB min) is excluded from the polyfill build and fetched separately on demand - on the first encounter with a Contract Script. This is loaded into a [Web Worker](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers) and all compilations are able to happen off the main thread! This ensures near-zero cost to your application loading and runtime performance!
+    &ensp;
+    Note that this lazy-loading approach means that all Contract Scripts will behave "async" just like module scripts; i.e. scripts are defered until the compiler has been loaded. In other words, the following two scripts will have the same timing semantics:
+    &ensp;
+    ```html
+    <script contract></script>
+    <script type="module" contract></script>
+    ```
+    &ensp;
+    This is generally good unless there is a requirment to have classic scripts follow their [native synchronous timing](https://html.spec.whatwg.org/multipage/parsing.html#scripts-that-modify-the-page-as-it-is-being-parsed), in which case the subscript compiler will need to be explicitly and synchronously loaded ahead of any encounter with classic Contract Scripts:
+    &ensp;
+    ```html
+    <head>
+      <script src="https://unpkg.com/@webqit/subscript@next/dist/compiler.js"></script> <!-- Must come before the polyfil -->
+      <script src="https://unpkg.com/@webqit/oohtml/dist/main.js"></script>
+    </head>
+    ```
+    &ensp;
++ Whether loaded lazily or eaderly, the compiler also factors in additional optimizations. For example, identical scripts are handled only first time, and only ever have once Contract Function instance!
 
 ## Motivation
 
