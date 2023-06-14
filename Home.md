@@ -1,4 +1,4 @@
-# The Object-Oriented HTML Docs
+# Object-Oriented HTML Docs
 
 **[Project](https://github.com/webqit/oohtml) • [Motivation](https://github.com/webqit/oohtml#motivation) • [Overview](https://github.com/webqit/oohtml#an-overview) • [Polyfill](https://github.com/webqit/oohtml#the-polyfill) • [Discusions](https://github.com/webqit/oohtml/discussions) • [Issues](https://github.com/webqit/oohtml/issues)**
 
