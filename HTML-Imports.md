@@ -1,4 +1,4 @@
-# Modules and Imports
+# HTML Imports
 
 This is a define-and-use system for HTML.<br>
 It bridges the longstanding gap between just having a `<template>` element in HTML and actually reusing markup in HTML.
@@ -32,6 +32,8 @@ This document is the formal specification of this capability.
 
 First is a high-level cheatsheet — the vocabulary of the system at a glance.
 
+---
+
 ## The Imports Cheatsheet
 
 | Concept                        | Markup Form                                                         | Purpose                                                                           |
@@ -49,6 +51,8 @@ First is a high-level cheatsheet — the vocabulary of the system at a glance.
 | **Declare a base import path** | `<div importscontext="/path">`                                      | Makes relative imports resolve against a chosen module path.                      |
 | **Name a base import path**    | `<div importscontext="/path" contextname="ctx">`                    | Explicitly route imports through a named context.                                 |
 | **Use inside Shadow DOM**      | `<template def="name">` + `<import ref="name">` inside a shadow dom | The shadow root acts as its own module registry.                                  |
+
+---
 
 ## The Concepts
 
@@ -144,6 +148,7 @@ A shadow root acts as a “document context” for modules placed inside it. The
         ...
     </template>
 </host-element>
+```
 
 ```js
 host-element.shadowRoot.defs
@@ -317,6 +322,8 @@ Import paths can directly reference these contexts by name – using the `@` pre
 The above `<import>` would resolve to `"/card#header"`.
 
 The programmatic import form also follows the same semantics.
+
+---
 
 ## The Module System
 
@@ -553,6 +560,8 @@ An `<import>` element retains its place in the DOM in the event of non-resolutio
 </style>
 ```
 
+---
+
 ### The Import API
 
 The **HTMLImports API** is the programmatic primitive of the import system.
@@ -699,9 +708,13 @@ const handle = document.import("/card#title", {
 controller.abort();
 ```
 
+---
+
 ## Formal Specifications
 
 *TODO*
+
+---
 
 ## SSR
 
