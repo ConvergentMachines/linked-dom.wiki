@@ -360,7 +360,7 @@ card
 ├─ p             (fragment: #body)
 ├─ footer        (fragment: #footer)
 └─ template      (submodule: nested)
-   └─ div         (fragment: #frag1)
+   └─ div        (fragment: #frag1)
 ```
 
 #### Loading Behavior
