@@ -1,4 +1,4 @@
-# HTML Imports
+# HTML Modules and Imports
 
 This is a define-and-use system for HTML.<br>
 It bridges the longstanding gap between just having a `<template>` element in HTML and actually reusing markup in HTML.
@@ -710,12 +710,6 @@ controller.abort();
 
 ---
 
-## Formal Specifications
-
-*TODO*
-
----
-
 ## SSR
 
-*TODO*
+_**TODO**. You may want to look at the [SSR](#ssr) section of the old [HTML Imports](https://github.com/webqit/oohtml/tree/4.5.10?tab=readme-ov-file#declarative-module-imports) docs._
