@@ -712,4 +712,4 @@ controller.abort();
 
 ## SSR
 
-_**TODO**. You may want to look at the [SSR](#ssr) section of the old [HTML Imports](https://github.com/webqit/oohtml/tree/4.5.10?tab=readme-ov-file#declarative-module-imports) docs._
+_**TODO**. You may want to look at the SSR section of the old [HTML Imports](https://github.com/webqit/oohtml/tree/4.5.10?tab=readme-ov-file#declarative-module-imports) docs._
