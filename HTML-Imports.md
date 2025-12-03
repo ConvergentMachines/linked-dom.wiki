@@ -2,19 +2,23 @@
 
 This is a define-and-use system for HTML.<br>
 It bridges the longstanding gap between just having a `<template>` element in HTML and actually reusing markup in HTML.
-It takes the existing HTML `<template>` element as half the idea and complements it with the other half of a working module system for HTML.
+It takes the existing HTML `<template>` element as half the idea of a module system for HTML and completes it with the other half.
 
 It follows a simple model:
 
+_**Define reusable markup:**_
+
 ```html
-<!-- Define once -->
 <template def="card">
     <!--Arbitrary content -->
     <h2>Title</h2>
     <p>Body text</p>
 </template>
+```
 
-<!-- Use anywhere -->
+_**Use anywhere:**_
+
+```html
 <import ref="card"></import>
 ```
 
