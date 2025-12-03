@@ -25,8 +25,7 @@ _**Use anywhere:**_
 It models the same define-and-use system that SVG has had for years via its `<defs>` and `<use>` elements,
 and the component model offered across modern UI frameworks – but formalizes the paradigm as a native language feature.
 
-The new authoring patterns enabled by this define-and-use model brings HTML up to parity
-with the modern UI frameworks that preceded it. And it goes beyond as a language level capability:
+As a language level capability, it:
 
 * works across regular DOM, Web Components, and Shadow DOM
 * resolves live as the DOM changes – supporting edit-in-the-browser workflows
@@ -34,7 +33,7 @@ with the modern UI frameworks that preceded it. And it goes beyond as a language
 
 This document is the formal specification of this capability.
 
-First is a high-level cheatsheet — the vocabulary of the system at a glance.
+First is a high-level cheatsheet of the new authoring patterns enabled by this define-and-use model — the vocabulary of the system at a glance.
 
 ---
 
