@@ -40,7 +40,7 @@ First is a high-level cheatsheet of the new authoring patterns enabled by this d
 ## The Imports Cheatsheet
 
 | Concept                        | Markup Form                                                         | Purpose                                                                           |
-| ------------------------------ | ------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| :----------------------------- | :------------------------------------------------------------------ | :-------------------------------------------------------------------------------- |
 | **Define a module**            | `<template def="name">`                                             | Creates a reusable block of markup.                                               |
 | **Import a module**            | `<import ref="name">`                                               | Slots a module’s contents into the import location.                               |
 | **Import a specific fragment** | `<import ref="name#frag">`                                          | Imports only the named fragment.                                                  |
